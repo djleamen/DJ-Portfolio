@@ -28,18 +28,37 @@ async function fetchAPI<T>(endpoint: string, options: FetchOptions = {}): Promis
   }
 }
 
+// Each collection is fetched at most once per page load: Home, Projects,
+// About and every project page all load /projects, so moving between pages
+// would otherwise refetch it (an Azure Function call and a MongoDB query) each
+// time. A failed request is dropped so the next caller retries.
+const responses = new Map<string, Promise<unknown>>();
+
+function fetchOnce<T>(endpoint: string): Promise<T> {
+  let response = responses.get(endpoint) as Promise<T> | undefined;
+  if (!response) {
+    response = fetchAPI<T>(endpoint).catch((error) => {
+      responses.delete(endpoint);
+      throw error;
+    });
+    responses.set(endpoint, response);
+  }
+  // Views sort and edit what they get, so each caller receives its own copy
+  return response.then((data) => structuredClone(data));
+}
+
 export const api = {
   // Certifications
-  getCerts: () => fetchAPI<any[]>('/certs'),
+  getCerts: () => fetchOnce<any[]>('/certs'),
 
   // Courses (consolidated with education details)
-  getCourses: () => fetchAPI<any[]>('/courses'),
+  getCourses: () => fetchOnce<any[]>('/courses'),
 
   // Projects
-  getProjects: () => fetchAPI<any[]>('/projects'),
+  getProjects: () => fetchOnce<any[]>('/projects'),
 
   // Skills
-  getSkills: () => fetchAPI<{
+  getSkills: () => fetchOnce<{
     skills: string[];
     languages: string[];
     frameworks: string[];
@@ -55,7 +74,7 @@ export const api = {
   }>('/skills'),
 
   // Work Experience
-  getWork: () => fetchAPI<any[]>('/work'),
+  getWork: () => fetchOnce<any[]>('/work'),
 };
 
 // Export as both 'api' and 'apiService' for compatibility

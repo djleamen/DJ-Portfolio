@@ -1,14 +1,23 @@
 const { MongoClient } = require('mongodb');
 
-let cachedDb = null;
+// The connection is cached as a promise, not as the finished db: pages fire
+// several API calls at once, and on a cold start each handler would otherwise
+// see an empty cache and open its own MongoClient (and its own pool).
+let dbPromise = null;
 
-async function connectToDatabase() {
-  if (cachedDb) {
-    return cachedDb;
+function connectToDatabase() {
+  if (!dbPromise) {
+    dbPromise = createConnection().catch((error) => {
+      dbPromise = null; // let the next request retry instead of caching the failure
+      throw error;
+    });
   }
+  return dbPromise;
+}
 
+async function createConnection() {
   const uri = process.env.MONGODB_URI;
-  
+
   if (!uri) {
     throw new Error('MONGODB_URI environment variable is not set');
   }
@@ -19,10 +28,7 @@ async function connectToDatabase() {
   });
 
   await client.connect();
-  const db = client.db('portfolio');
-  cachedDb = db;
-  
-  return db;
+  return client.db('portfolio');
 }
 
 module.exports = { connectToDatabase };
