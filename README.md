@@ -20,7 +20,6 @@ This portfolio is designed to provide a comprehensive view of my skills and expe
 - **Projects**: A showcase of my software development projects with descriptions and links.
 - **Services**: Details regarding the list of the services I provide.
 - **Contact**: Links to my GitHub and LinkedIn profiles.
-- **Blog**: My Medium article posts.
 
 ## Technologies Used
 
@@ -51,8 +50,8 @@ Frontend (Vue.js) → Azure Functions API → MongoDB Atlas
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/djleamen/portfolio.git
-   cd portfolio
+   git clone https://github.com/djleamen/DJ-Portfolio.git
+   cd DJ-Portfolio
    ```
 
 2. **Install frontend dependencies**
@@ -108,22 +107,22 @@ Add these in your Static Web App Configuration:
 ## Project Structure
 
 ```
-portfolio/
-├── api/                    # Azure Functions backend
-│   ├── GetCerts/          # Certifications endpoint
-│   ├── GetCourses/        # Courses endpoint
-│   ├── GetEducation/      # Education endpoint
-│   ├── GetProjects/       # Projects endpoint
-│   ├── GetSkills/         # Skills endpoint
-│   ├── GetWork/           # Work experience endpoint
-│   └── shared/            # Shared database connection
+DJ-Portfolio/
+├── api/                    # Azure Functions backend (Node.js v4 programming model)
+│   ├── src/functions/     # One file per endpoint: certs, courses, projects, skills, work
+│   ├── shared/db.js       # Shared MongoDB connection
+│   └── tools/admin/       # Local-only data console (`npm run admin`, not deployed)
 ├── src/
 │   ├── components/        # Vue components
-│   ├── data/              # Legacy data files (deprecated)
+│   ├── composables/       # Shared project-page logic
+│   ├── router/            # Vue Router routes
 │   ├── services/          # API client service
-│   └── views/             # Page components
-├── scripts/               # Migration and utility scripts
+│   └── views/             # Page components (one per project under views/Projects/)
+├── scripts/               # Migration scripts (see the note in step 5)
 ```
+
+Education details have no endpoint of their own: `/api/courses` reads the
+`education` collection and returns it with each course's description filled in.
 
 ## API Endpoints
 

@@ -15,8 +15,7 @@
     "type-check": "vue-tsc --build --force",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "api": "cd api && PATH=\"/opt/homebrew/opt/node@20/bin:$PATH\" npm start",
-    "migrate": "cd scripts && npm run migrate",
-    "setup": "./setup.sh"
+    "migrate": "cd scripts && npm run migrate"
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
