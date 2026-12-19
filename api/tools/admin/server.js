@@ -111,7 +111,7 @@ function writePageSkills(file, skills) {
   const lines = [];
   let line = '';
   for (const skill of skills) {
-    const token = quote + skill.replace(/\\/g, '\\\\').split(quote).join(`\\${quote}`) + quote;
+    const token = quote + skill.replaceAll('\\', '\\\\').split(quote).join(`\\${quote}`) + quote;
     if (line && indent.length + line.length + token.length + 2 > 96) {
       lines.push(line);
       line = '';

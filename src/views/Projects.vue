@@ -52,7 +52,7 @@
     </div>
 
     <transition-group name="fade" tag="div" class="project-list bevel panel" v-if="filteredProjects.length > 0">
-      <article
+      <div
         v-for="(project, index) in displayedProjects"
         :key="project.id"
         class="project-card"
@@ -76,7 +76,7 @@
             Source <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </article>
+      </div>
     </transition-group>
     
     <div v-if="!loading && !error && filteredProjects.length === 0" class="empty-state bevel panel">
@@ -125,8 +125,8 @@
     
     <!-- Move popup outside the container to avoid positioning constraints -->
     <teleport to="body">
-      <div v-if="activeCourse" class="popup-overlay" @click="closeCoursePopup">
-        <div class="popup-content bevel" role="dialog" aria-modal="true" @click.stop>
+      <div v-if="activeCourse" class="popup-overlay" @click.self="closeCoursePopup" @keydown.esc="closeCoursePopup">
+        <div class="popup-content bevel" role="dialog" aria-modal="true">
           <button class="close-button bevel" type="button" aria-label="Close course details" @click="closeCoursePopup">&times;</button>
           <h3>{{ activeCourse.name }}</h3>
           <p>{{ activeCourse.description || 'No description available' }}</p>

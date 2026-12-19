@@ -307,6 +307,11 @@ function setPinned(name, pinned) {
   if (body) body.pinned = pinned;
 }
 
+/* layout() is async; run it without waiting, and log if it ever fails. */
+function relayout() {
+  layout().catch(error => console.error('SkillField layout failed:', error));
+}
+
 function onVisibility() {
   if (document.hidden) stop();
   else start();
@@ -314,14 +319,14 @@ function onVisibility() {
 
 onMounted(() => {
   reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  reduceMotion.addEventListener('change', layout);
+  reduceMotion.addEventListener('change', relayout);
   document.addEventListener('visibilitychange', onVisibility);
 
   resizeObserver = new ResizeObserver(entries => {
     const next = Math.round(entries[0].contentRect.width);
     if (!width || Math.abs(next - width) < 2) return;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(layout, 160);
+    resizeTimer = setTimeout(relayout, 160);
   });
   resizeObserver.observe(arena.value);
 
@@ -332,12 +337,14 @@ onMounted(() => {
   });
   intersectionObserver.observe(arena.value);
 
-  layout();
+  relayout();
   // pill sizes change once the web fonts arrive
-  document.fonts?.ready.then(() => { if (arena.value) layout(); });
+  document.fonts?.ready
+    .then(() => { if (arena.value) relayout(); })
+    .catch(error => console.error('SkillField font wait failed:', error));
 });
 
-watch(items, layout, { flush: 'post' });
+watch(items, relayout, { flush: 'post' });
 
 onBeforeUnmount(() => {
   layoutRun++;
@@ -345,7 +352,7 @@ onBeforeUnmount(() => {
   clearTimeout(resizeTimer);
   resizeObserver?.disconnect();
   intersectionObserver?.disconnect();
-  reduceMotion?.removeEventListener('change', layout);
+  reduceMotion?.removeEventListener('change', relayout);
   document.removeEventListener('visibilitychange', onVisibility);
 });
 </script>

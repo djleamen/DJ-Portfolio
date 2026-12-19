@@ -26,8 +26,8 @@
           </button>
         </li>
       </ul>
-      <div v-if="popupVisible" class="popup-overlay" @click="closePopup">
-        <div class="popup-content bevel" role="dialog" aria-modal="true" :aria-labelledby="`service-title`" @click.stop>
+      <div v-if="popupVisible" class="popup-overlay" @click.self="closePopup" @keydown.esc="closePopup">
+        <div class="popup-content bevel" role="dialog" aria-modal="true" :aria-labelledby="`service-title`">
           <button class="close-button bevel" type="button" aria-label="Close service details" @click="closePopup">&times;</button>
           <h2 id="service-title">{{ popupTitle }}</h2>
           <p class="popup-copy">{{ popupContent }}</p>

@@ -153,8 +153,8 @@
     </div>
 
       <!-- Course details popup -->
-      <div v-if="activeCourse" class="popup-overlay" @click="closePopup">
-        <div class="popup-content bevel" role="dialog" aria-modal="true" @click.stop>
+      <div v-if="activeCourse" class="popup-overlay" @click.self="closePopup" @keydown.esc="closePopup">
+        <div class="popup-content bevel" role="dialog" aria-modal="true">
           <button class="close-button bevel" type="button" aria-label="Close course details" @click="closePopup">&times;</button>
           <h3>{{ activeCourse.name }}</h3>
           <p>{{ activeCourse.description }}</p>

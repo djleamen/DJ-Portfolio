@@ -50,46 +50,21 @@
   </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '31');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "JavaScript", "HTML", "CSS", "Three.js", "WebGL", "npm", "YAML", "CI/CD", "DevOps",
-        "Web Development", "APIs", "Physics", "Mathematics", "Data Structures & Algorithms",
-        "Memory Management", "Performance Tuning", "Software Engineering",
-        "Software Architecture", "UI/UX", "Defensive Programming", "Git", "Version Control",
-        "Meyda", "Audio Processing", "Digital Signal Processing (DSP)", "Real-time Systems",
-        "Event-driven Programming", "Vite", "3D Graphics", "Visual Studio Code", "Creativity",
-        "Data Entry"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('31');
+
+const skills = [
+  "JavaScript", "HTML", "CSS", "Three.js", "WebGL", "npm", "YAML", "CI/CD", "DevOps",
+  "Web Development", "APIs", "Physics", "Mathematics", "Data Structures & Algorithms",
+  "Memory Management", "Performance Tuning", "Software Engineering",
+  "Software Architecture", "UI/UX", "Defensive Programming", "Git", "Version Control",
+  "Meyda", "Audio Processing", "Digital Signal Processing (DSP)", "Real-time Systems",
+  "Event-driven Programming", "Vite", "3D Graphics", "Visual Studio Code", "Creativity",
+  "Data Entry"
+];
 </script>
 
 <style scoped>

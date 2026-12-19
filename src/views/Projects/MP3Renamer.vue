@@ -55,44 +55,19 @@
   </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '20');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "Python", "Git", "Debugging", "Artificial Intelligence (AI)", "Testing",
-        "Data Structures & Algorithms", "Data Entry", "Data Analysis", "Problem Solving",
-        "Machine Learning", "TTS/STT", "Natural Language Processing (NLP)", "Visual Studio Code",
-        "APIs", "pip", "Programming Languages", "Audio Processing", "CI/CD", "PyTorch",
-        "Version Control"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('20');
+
+const skills = [
+  "Python", "Git", "Debugging", "Artificial Intelligence (AI)", "Testing",
+  "Data Structures & Algorithms", "Data Entry", "Data Analysis", "Problem Solving",
+  "Machine Learning", "TTS/STT", "Natural Language Processing (NLP)", "Visual Studio Code",
+  "APIs", "pip", "Programming Languages", "Audio Processing", "CI/CD", "PyTorch",
+  "Version Control"
+];
 </script>
 
 <style scoped>

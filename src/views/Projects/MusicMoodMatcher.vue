@@ -65,49 +65,24 @@
   </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '19');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "Python", "Git", "APIs", "Debugging", "pip", "Machine Learning",
-        "Natural Language Processing (NLP)", "Deep Learning", "Large Language Models (LLM)",
-        "Generative AI", "Artificial Intelligence (AI)", "NLTK", "Seaborn",
-        "Data Structures & Algorithms", "Software Engineering", "Creativity", "NumPy",
-        "Scikit-learn", "Pandas", "CSS", "Streamlit", "Visual Studio Code",
-        "Attention to Detail", "Data Entry", "Matplotlib", "Data Analysis", "Data Visualization",
-        "UI/UX", "Programming Languages", "Testing", "TextBlob", "Plotly", "joblib",
-        "Sentiment Analysis", "Recommendation Systems", "Clustering", "Unsupervised Learning",
-        "Supervised Learning", "Random Forest", "Data Preprocessing", "Prompt Engineering",
-        "Shell", "Version Control", "Innovation"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('19');
+
+const skills = [
+  "Python", "Git", "APIs", "Debugging", "pip", "Machine Learning",
+  "Natural Language Processing (NLP)", "Deep Learning", "Large Language Models (LLM)",
+  "Generative AI", "Artificial Intelligence (AI)", "NLTK", "Seaborn",
+  "Data Structures & Algorithms", "Software Engineering", "Creativity", "NumPy",
+  "Scikit-learn", "Pandas", "CSS", "Streamlit", "Visual Studio Code",
+  "Attention to Detail", "Data Entry", "Matplotlib", "Data Analysis", "Data Visualization",
+  "UI/UX", "Programming Languages", "Testing", "TextBlob", "Plotly", "joblib",
+  "Sentiment Analysis", "Recommendation Systems", "Clustering", "Unsupervised Learning",
+  "Supervised Learning", "Random Forest", "Data Preprocessing", "Prompt Engineering",
+  "Shell", "Version Control", "Innovation"
+];
 </script>
 
 <style scoped>
