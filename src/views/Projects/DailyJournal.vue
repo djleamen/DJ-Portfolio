@@ -54,42 +54,17 @@
     </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '14');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "Java", "Swing", "Software Engineering", "Git", "Visual Studio Code", "Maven", "Testing",
-        "Object-Oriented Programming (OOP)", "CI/CD", "Cybersecurity", "Version Control",
-        "Data Entry", "Organization"
-      ],
-    };
-  }
-};
+const { formattedDate } = useProjectData('14');
+
+const skills = [
+  "Java", "Swing", "Software Engineering", "Git", "Visual Studio Code", "Maven", "Testing",
+  "Object-Oriented Programming (OOP)", "CI/CD", "Cybersecurity", "Version Control",
+  "Data Entry", "Organization"
+];
 </script>
 
 <style scoped>

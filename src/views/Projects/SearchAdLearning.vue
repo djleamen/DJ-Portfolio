@@ -54,52 +54,27 @@
   </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '29');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "Python", "JavaScript", "HTML", "CSS", "SQL", "Shell", "YAML", "FastAPI", "Uvicorn",
-        "NumPy", "Scikit-learn", "Hugging Face", "Machine Learning",
-        "Artificial Intelligence (AI)", "Natural Language Processing (NLP)", "Embeddings",
-        "Neural Architectures", "Supervised Learning", "Deep Learning", "Transfer Learning",
-        "Recommendation Systems", "Data Preprocessing", "Microsoft Azure", "Cloud Computing",
-        "Docker", "Containerization", "CI/CD", "DevOps", "Infrastructure as Code (IaC)",
-        "Serverless", "APIs", "PostgreSQL", "SQLite", "Relational Databases",
-        "Database Management", "Data Management", "Data Visualization", "Data Analysis",
-        "Data Pipelines", "MLOps", "Data Governance", "Cybersecurity", "Defensive Programming",
-        "Software Engineering", "Software Architecture", "Web Development",
-        "Data Structures & Algorithms", "Scalability", "UI/UX", "Git", "Version Control",
-        "SQLAlchemy", "Pydantic", "JWT auth", "Sentence Transformers", "OIDC federated auth",
-        "Testing", "joblib", "Visual Studio Code", "Analytical Skills", "Research", "Data Entry"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('29');
+
+const skills = [
+  "Python", "JavaScript", "HTML", "CSS", "SQL", "Shell", "YAML", "FastAPI", "Uvicorn",
+  "NumPy", "Scikit-learn", "Hugging Face", "Machine Learning",
+  "Artificial Intelligence (AI)", "Natural Language Processing (NLP)", "Embeddings",
+  "Neural Architectures", "Supervised Learning", "Deep Learning", "Transfer Learning",
+  "Recommendation Systems", "Data Preprocessing", "Microsoft Azure", "Cloud Computing",
+  "Docker", "Containerization", "CI/CD", "DevOps", "Infrastructure as Code (IaC)",
+  "Serverless", "APIs", "PostgreSQL", "SQLite", "Relational Databases",
+  "Database Management", "Data Management", "Data Visualization", "Data Analysis",
+  "Data Pipelines", "MLOps", "Data Governance", "Cybersecurity", "Defensive Programming",
+  "Software Engineering", "Software Architecture", "Web Development",
+  "Data Structures & Algorithms", "Scalability", "UI/UX", "Git", "Version Control",
+  "SQLAlchemy", "Pydantic", "JWT auth", "Sentence Transformers", "OIDC federated auth",
+  "Testing", "joblib", "Visual Studio Code", "Analytical Skills", "Research", "Data Entry"
+];
 </script>
 
 <style scoped>

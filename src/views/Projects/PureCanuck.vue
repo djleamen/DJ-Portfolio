@@ -32,44 +32,19 @@
     </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '8');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "Liquid", "HTML", "CSS", "JavaScript", "Web Development", "Software Engineering",
-        "Shopify", "Problem Solving", "Creativity", "Adaptability", "Requirement Gathering",
-        "Communication", "Collaboration", "Graphic Design", "SEO", "Attention to Detail",
-        "Agile", "Scrum", "Kanban", "Professional Development", "Time Management", "Teaching",
-        "Reliability", "Mentorship", "Marketing", "Professional Networking", "Management"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('8');
+
+const skills = [
+  "Liquid", "HTML", "CSS", "JavaScript", "Web Development", "Software Engineering",
+  "Shopify", "Problem Solving", "Creativity", "Adaptability", "Requirement Gathering",
+  "Communication", "Collaboration", "Graphic Design", "SEO", "Attention to Detail",
+  "Agile", "Scrum", "Kanban", "Professional Development", "Time Management", "Teaching",
+  "Reliability", "Mentorship", "Marketing", "Professional Networking", "Management"
+];
 </script>
 
 <style scoped>

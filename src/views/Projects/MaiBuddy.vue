@@ -63,47 +63,22 @@
   </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '22');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "Python", "pywebview", "JavaScript", "HTML", "CSS", "Git", "pip", "APIs",
-        "Software Engineering", "Problem Solving", "Data Structures & Algorithms",
-        "Artificial Intelligence (AI)", "Generative AI", "Large Language Models (LLM)",
-        "Agentic Frameworks", "Prompt Engineering", "Natural Language Processing (NLP)",
-        "Cybersecurity", "Defensive Programming", "Visual Studio Code", "AI Ethics",
-        "Information Technology", "Testing", "Debugging", "Programming Languages", "Creativity",
-        "Innovation", "Written Communication", "Shell", "CI/CD", "Multi-threading",
-        "Event-driven Programming", "Version Control", "Adaptability", "Data Entry"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('22');
+
+const skills = [
+  "Python", "pywebview", "JavaScript", "HTML", "CSS", "Git", "pip", "APIs",
+  "Software Engineering", "Problem Solving", "Data Structures & Algorithms",
+  "Artificial Intelligence (AI)", "Generative AI", "Large Language Models (LLM)",
+  "Agentic Frameworks", "Prompt Engineering", "Natural Language Processing (NLP)",
+  "Cybersecurity", "Defensive Programming", "Visual Studio Code", "AI Ethics",
+  "Information Technology", "Testing", "Debugging", "Programming Languages", "Creativity",
+  "Innovation", "Written Communication", "Shell", "CI/CD", "Multi-threading",
+  "Event-driven Programming", "Version Control", "Adaptability", "Data Entry"
+];
 </script>
 
 <style scoped>

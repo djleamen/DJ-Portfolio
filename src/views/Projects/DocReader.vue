@@ -44,50 +44,25 @@
   </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '18');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "Python", "Django", "Microsoft Azure", "Git", "APIs", "Debugging",
-        "Natural Language Processing (NLP)", "Vector Databases", "CSS", "Pandas", "NumPy",
-        "Large Language Models (LLM)", "Bootstrap", "Generative AI", "Machine Learning",
-        "Artificial Intelligence (AI)", "pip", "LangChain", "Docker", "UI/UX",
-        "Data Structures & Algorithms", "Software Engineering", "Testing", "NLTK",
-        "Retrieval-Augmented Generation (RAG)", "Attention to Detail", "Data Entry",
-        "Data Analysis", "Data Visualization", "Problem Solving", "FAISS", "Pinecone",
-        "Embeddings", "Sentence Transformers", "Pydantic", "Scikit-learn", "HTML",
-        "Containerization", "CI/CD", "Shell", "Hugging Face", "Prompt Engineering", "SQLite",
-        "Cybersecurity", "Data Pipelines", "Cloud Computing", "Visual Studio Code",
-        "Version Control", "Adaptability", "Analytical Skills", "Presentation"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('18');
+
+const skills = [
+  "Python", "Django", "Microsoft Azure", "Git", "APIs", "Debugging",
+  "Natural Language Processing (NLP)", "Vector Databases", "CSS", "Pandas", "NumPy",
+  "Large Language Models (LLM)", "Bootstrap", "Generative AI", "Machine Learning",
+  "Artificial Intelligence (AI)", "pip", "LangChain", "Docker", "UI/UX",
+  "Data Structures & Algorithms", "Software Engineering", "Testing", "NLTK",
+  "Retrieval-Augmented Generation (RAG)", "Attention to Detail", "Data Entry",
+  "Data Analysis", "Data Visualization", "Problem Solving", "FAISS", "Pinecone",
+  "Embeddings", "Sentence Transformers", "Pydantic", "Scikit-learn", "HTML",
+  "Containerization", "CI/CD", "Shell", "Hugging Face", "Prompt Engineering", "SQLite",
+  "Cybersecurity", "Data Pipelines", "Cloud Computing", "Visual Studio Code",
+  "Version Control", "Adaptability", "Analytical Skills", "Presentation"
+];
 </script>
 
 <style scoped>

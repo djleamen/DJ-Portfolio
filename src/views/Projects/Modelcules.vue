@@ -66,45 +66,20 @@
   </ProjectPage>
 </template>
 
-<script>
+<script setup lang="ts">
 import ProjectPage from '@/components/ProjectPage.vue';
-import { apiService } from '@/services/api';
+import { useProjectData } from '@/composables/useProjectData';
 
-export default {
-  components: {
-    ProjectPage
-  },
-  async created() {
-    try {
-      this.projects = await apiService.getProjects();
-    } catch (error) {
-      console.error('Failed to load projects:', error);
-    }
-  },
-  computed: {
-    formattedDate() {
-      const project = this.projects.find(p => p.id === '21');
-      if (project && project.date) {
-        const date = new Date(project.date);
-        return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      }
-      return '';
-    }
-  },
-  data() {
-    return {
-      projects: [],
-      skills: [
-        "React", "TypeScript", "Node.js", "Three.js", "Vite", "JavaScript", "HTML", "CSS",
-        "Visual Studio Code", "Git", "npm", "APIs", "WebGL", "Software Engineering",
-        "Web Development", "Problem Solving", "Data Visualization", "Data Analysis",
-        "Data Structures & Algorithms", "Science", "Physics", "Programming Languages", "UI/UX",
-        "Research", "Data Entry", "Attention to Detail", "Tailwind CSS", "3D Graphics", "CI/CD",
-        "Version Control", "Adaptability"
-      ]
-    };
-  }
-};
+const { formattedDate } = useProjectData('21');
+
+const skills = [
+  "React", "TypeScript", "Node.js", "Three.js", "Vite", "JavaScript", "HTML", "CSS",
+  "Visual Studio Code", "Git", "npm", "APIs", "WebGL", "Software Engineering",
+  "Web Development", "Problem Solving", "Data Visualization", "Data Analysis",
+  "Data Structures & Algorithms", "Science", "Physics", "Programming Languages", "UI/UX",
+  "Research", "Data Entry", "Attention to Detail", "Tailwind CSS", "3D Graphics", "CI/CD",
+  "Version Control", "Adaptability"
+];
 </script>
 
 <style scoped>
