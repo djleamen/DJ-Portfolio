@@ -43,9 +43,9 @@
     </header>
 
     <div class="proof-strip" aria-label="Portfolio overview">
-      <div class="bevel"><strong>31</strong><span>Project stories</span></div>
-      <div class="bevel"><strong>6</strong><span>Core languages</span></div>
-      <div class="bevel"><strong>9</strong><span>Years coding</span></div>
+      <div class="bevel"><strong>21</strong><span>Years on Earth</span></div>
+      <div class="bevel"><strong>10</strong><span>Years coding</span></div>
+      <div class="bevel"><strong>3</strong><span>Years in AI/ML</span></div>
     </div>
 
     <section class="intro bevel panel">
@@ -72,7 +72,10 @@
           <p class="eyebrow">Selected work</p>
         </div>
         <h2>A few things I’ve been building.</h2>
-        <router-link to="/projects" class="text-link">View all 31 projects <span aria-hidden="true">→</span></router-link>
+        <router-link to="/projects" class="text-link">
+          View all<span v-if="projectCount !== null"> {{ projectCount }}</span> projects
+          <span aria-hidden="true">→</span>
+        </router-link>
       </div>
       <div v-if="loading" class="loading-state"><p>Loading selected work</p></div>
       <div v-else-if="error" class="error-state"><p>{{ error }}</p></div>
@@ -152,12 +155,14 @@ function projectDetailPath(id: string) {
   return projectPaths[id] || '/projects';
 }
 const projects = ref<Project[]>([]);
+const projectCount = ref<number | null>(null);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
 onMounted(async () => {
   try {
     const allProjects = await apiService.getProjects();
+    projectCount.value = allProjects.length;
     projects.value = allProjects.filter(project => featuredProjectIds.has(project.id));
   } catch (err) {
     console.error('Failed to load projects:', err);
