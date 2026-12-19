@@ -3,6 +3,11 @@
   "Values": {
     "AzureWebJobsStorage": "",
     "FUNCTIONS_WORKER_RUNTIME": "node",
-    "MONGODB_URI": ""
+    "MONGODB_URI": "mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority&appName=<appName>",
+    "FUNCTIONS_WORKER_RUNTIME_VERSION": "20"
+  },
+  "Host": {
+    "CORS": "*",
+    "CORSCredentials": false
   }
 }

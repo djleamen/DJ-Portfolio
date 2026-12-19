@@ -18,22 +18,14 @@
     "migrate": "cd scripts && npm run migrate"
   },
   "dependencies": {
-    "@mdi/font": "^7.4.47",
-    "axios": "^1.20.0",
-    "marked": "^15.0.7",
-    "mongodb": "^7.9.0",
     "vue": "^3.5.43",
-    "vue-router": "^4.5.1",
-    "vuetify": "^3.8.8"
+    "vue-router": "^4.5.1"
   },
   "devDependencies": {
     "@tsconfig/node20": "^20.1.5",
     "@types/node": "^20.12.5",
-    "@types/vue": "^2.0.0",
-    "@types/vue-router": "^2.0.0",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vue/tsconfig": "^0.5.1",
-    "constructs": "10.1.161",
     "esbuild": "^0.28.1",
     "npm-run-all2": "^9.1.0",
     "tsx": "^4.22.4",
