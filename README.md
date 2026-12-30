@@ -6,6 +6,8 @@
 ![Vue.js](https://img.shields.io/badge/built%20with-Vue.js-42b883?logo=vue.js&logoColor=white&style=flat-square)
 ![Deployed on Azure](https://img.shields.io/badge/deployed%20on-Azure-0078D4?logo=microsoft-azure&logoColor=white&style=flat-square)
 
+![The home page](docs/home.jpg)
+
 This repository contains the source code for my personal portfolio, built with Vue 3 and TypeScript, backed by Azure Functions and MongoDB Atlas, and deployed on Azure Static Web Apps. The portfolio showcases my projects, experience, links to my social media, information about the classes I've taken, what I'm currently learning, and more.
 
 ## Overview
